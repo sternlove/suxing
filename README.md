@@ -183,6 +183,19 @@ libllama.so  libggml.so  libggml-base.so  libggml-cpu.so  libc++_shared.so
 
 ---
 
+## 完整技术手册
+
+想搞懂每一处是怎么实现的、用了什么 API、踩过什么坑：
+
+**[docs/TECHNICAL.md](docs/TECHNICAL.md)** — 约 2 万字，六个部分：
+
+1. 它是什么
+2. 技术全景（20 个系统能力 + 三层架构 + 代码分布）
+3. 知识点速成（token / 量化 / RAG / BM25 / embedding / NAPI / MCP…）
+4. 每个功能怎么做的（15 个功能逐个拆解）
+5. 开发全流程（环境 → 签名 → 编译 → 装机 → 调试）
+6. 踩过的坑（14 个真机教训）
+
 ## 扩展：加一个技能
 
 动作型请求（「看看剪贴板」这类）走技能系统，不用改 3200 行的 `Index.ets`。
