@@ -1,0 +1,24 @@
+{
+  "name": "shijie",
+  "private": true,
+  "version": "0.1.0",
+  "description": "拾阶 — 按学习者水平自适应呈现的学习工作台",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @shijie/shared",
+    "dev": "npm run build:shared && concurrently -n server,web -c cyan,magenta \"npm run dev -w @shijie/server\" \"npm run dev -w @shijie/web\"",
+    "dev:server": "npm run dev -w @shijie/server",
+    "dev:web": "npm run dev -w @shijie/web",
+    "build": "npm run build:shared && npm run build -w @shijie/web",
+    "preview": "npm run preview -w @shijie/web",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.7.3"
+  }
+}
